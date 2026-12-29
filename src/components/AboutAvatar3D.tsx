@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { Loader2, Sparkles } from 'lucide-react';
 import avatarModelUrl from '../assets/model (2).glb';
 
@@ -147,8 +148,11 @@ export const AboutAvatar3D: React.FC = () => {
     contactShadow.position.set(0, 0.002, 0);
     scene.add(contactShadow);
 
-    // GLTFLoader
+    // GLTFLoader + DRACOLoader
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath('/draco/');
     const loader = new GLTFLoader();
+    loader.setDRACOLoader(dracoLoader);
     const clock = new THREE.Clock();
 
     loader.load(
@@ -312,6 +316,7 @@ export const AboutAvatar3D: React.FC = () => {
       if (renderer.domElement && container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
       }
+      dracoLoader.dispose();
       renderer.dispose();
       scene.clear();
     };

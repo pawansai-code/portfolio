@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as THREE from 'three';
 import { GLTFLoader } from 'three/examples/jsm/loaders/GLTFLoader.js';
+import { DRACOLoader } from 'three/examples/jsm/loaders/DRACOLoader.js';
 import { Loader2, Sparkles } from 'lucide-react';
 import droneModelUrl from '../assets/Drone.glb';
 
@@ -116,8 +117,11 @@ export const Drone3D: React.FC = () => {
 
     scene.add(lidarGroup);
 
-    // GLTFLoader
+    // GLTFLoader + DRACOLoader
+    const dracoLoader = new DRACOLoader();
+    dracoLoader.setDecoderPath('/draco/');
     const loader = new GLTFLoader();
+    loader.setDRACOLoader(dracoLoader);
     const clock = new THREE.Clock();
 
     // Rotors array for continuous high-speed spinning
@@ -453,6 +457,7 @@ export const Drone3D: React.FC = () => {
       if (renderer.domElement && container.contains(renderer.domElement)) {
         container.removeChild(renderer.domElement);
       }
+      dracoLoader.dispose();
       renderer.dispose();
       scene.clear();
     };

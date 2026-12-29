@@ -1,11 +1,15 @@
-import React, { useState } from 'react';
+import React, { lazy, useState } from 'react';
 import { motion } from 'framer-motion';
 import { 
   GraduationCap, Rocket, Building2, Calendar, Award,
   Sparkles, MapPin, Briefcase, ArrowRight, CheckCircle2
 } from 'lucide-react';
 import { personalInfo } from '../data/portfolioData';
-import { AboutAvatar3D } from './AboutAvatar3D';
+import { Lazy3DWrapper } from './Lazy3DWrapper';
+
+const AboutAvatar3D = lazy(() =>
+  import('./AboutAvatar3D').then((m) => ({ default: m.AboutAvatar3D }))
+);
 
 export const About: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'story' | 'education'>('story');
@@ -146,7 +150,12 @@ export const About: React.FC = () => {
 
               {/* Right Column: 3D GLB Model Standing & Wavering Hands (col-span-5) */}
               <div className="lg:col-span-5 w-full">
-                <AboutAvatar3D />
+                <Lazy3DWrapper
+                  heightClass="h-[620px] sm:h-[680px] lg:h-[720px]"
+                  label="Preparing 3D Avatar..."
+                >
+                  <AboutAvatar3D />
+                </Lazy3DWrapper>
               </div>
             </motion.div>
           )}

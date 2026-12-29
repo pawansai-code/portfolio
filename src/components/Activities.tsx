@@ -1,8 +1,12 @@
-import React from 'react';
+import React, { lazy } from 'react';
 import { motion } from 'framer-motion';
 import { Radio, CheckCircle2, Cpu, Compass } from 'lucide-react';
 import { activities } from '../data/portfolioData';
-import { Drone3D } from './Drone3D';
+import { Lazy3DWrapper } from './Lazy3DWrapper';
+
+const Drone3D = lazy(() =>
+  import('./Drone3D').then((m) => ({ default: m.Drone3D }))
+);
 
 export const Activities: React.FC = () => {
   return (
@@ -120,7 +124,12 @@ export const Activities: React.FC = () => {
 
           {/* Right Column: 3D Hovering Drone Model (col-span-5) */}
           <div className="lg:col-span-5 w-full relative z-10 overflow-hidden flex items-center justify-center">
-            <Drone3D />
+            <Lazy3DWrapper
+              heightClass="h-[540px] sm:h-[600px] lg:h-[640px]"
+              label="Preparing Autonomous Drone..."
+            >
+              <Drone3D />
+            </Lazy3DWrapper>
           </div>
 
         </div>
